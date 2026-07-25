@@ -1,0 +1,20 @@
+version: '1.0'
+
+services:
+  amex-stitch-backend:
+    build: ./backend
+    container_name: amex-stitch_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=production
+    volumes:
+      - ./backend:/app
+
+  amex-stitch-frontend:
+    build: ./frontend
+    container_name: amex-stitch_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - amex-stitch-backend
